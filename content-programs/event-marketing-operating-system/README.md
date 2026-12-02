@@ -63,6 +63,8 @@ flowchart TD
 
 ## Links
 
+- Venue-specific extension: `content-programs/htc-campus-event/` (High Tech Campus Eindhoven)
+
 - Program contract: `.agents/content-program-builder/references/program-pack-contract.md`
 - Channel taxonomy: `.agents/content-program-builder/references/channel-taxonomy.md`
 - Channel/format registry: `.agents/channel-content-writer/references/channel-format-registry.csv`

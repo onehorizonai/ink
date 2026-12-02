@@ -187,3 +187,4 @@ cython_debug/
 !.local/context/
 .local/context/*
 !.local/context/.gitkeep
+/.playwright-mcp

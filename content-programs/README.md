@@ -65,6 +65,7 @@ See `.agents/content-program-builder/references/program-pack-contract.md` for th
 - `meme-carousel`: recurring carousel made from multiple related meme slides.
 - `channel-starter-formats`: generic starter formats for short video, newsletters, community posts, and YouTube outlines.
 - `event-marketing-operating-system`: repeatable event marketing program for hosting, attending, promoting, following up, and measuring events.
+- `htc-campus-event`: extension of the event program for events hosted at High Tech Campus Eindhoven: HTC calendar submission, Dutch Marcom email, NL/EN share blurb, and host LinkedIn posts.
 - `hook-list-reel`: Instagram Reel with hook overlay video, keyword-rich list description, and exactly 5 bottom hashtags.
 - `reddit-community-growth`: Reddit growth operating system for subreddit posts, public comment engagement, and consent-gated DMs.
 
