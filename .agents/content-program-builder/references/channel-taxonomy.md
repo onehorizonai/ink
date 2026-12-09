@@ -56,6 +56,12 @@ For email work, use `newsletter`, `email-sequence`, or `lifecycle-email` as the 
 
 Use `e27` for e27 contributor articles, pitches, and submission packages, including requests phrased as guest posts or blogs for e27. Route through `channel-content-writer`; the owned `blog` adapter has a different publishing contract.
 
+## Earned Media
+
+- `earned-media`
+
+Use `earned-media` for journalist pitches, press releases, media invitations, expert-source offers, and editorial interview handoffs. Email is the delivery method, not a sales sequence. Load `channels/earned-media.md` and `formats/press-package.md` from the channel writer. Sending and submission require separate user authorization; drafting a package does not authorize outreach. Partner newsletters, sponsored articles, and owned blogs retain their own channel contracts.
+
 ## Paid And Partner
 
 - `paid-social`
@@ -67,6 +73,7 @@ Use `e27` for e27 contributor articles, pitches, and submission packages, includ
 
 ## Direct And Product
 
+- `direct-mail`
 - `sms`
 - `whatsapp`
 - `push-notification`

@@ -1,5 +1,9 @@
 # Channel Fit
 
+## Consider A Useful Resource First
+
+When the goal is to help an audience act, load `../../channel-content-writer/references/formats/audience-value-resource.md`. Compare a checklist, question card, canvas, worked example, template, small tool or practical session before choosing a post. Pair the resource with a real distribution route: personal account, brand, customer, partner, integration provider, professional group, search or guest session. These are distinct from press/newsletters. Check existing work and do not create duplicate tool briefs. Preserve the skill's normal idea-count, source and approval contract.
+
 ## Explicit Publication Destinations
 
 When the user names e27, use canonical channel `e27` and load `../../channel-content-writer/references/channels/e27.md`, including its selected-author publication brief. Develop an argument for that readership and check recent coverage. Do not classify an e27 article as the owned `blog` channel just because the user calls it a blog or guest post.

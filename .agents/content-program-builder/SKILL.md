@@ -17,6 +17,7 @@ Use this skill when the user wants a recurring series, campaign, repeatable form
 2. Read `references/program-pack-contract.md`.
 3. Read `references/channel-taxonomy.md`.
 4. Read `../channel-content-writer/references/channel-format-index.md` and `../channel-content-writer/references/channel-format-registry.csv` when the program targets a broad channel or format.
+   For useful resources, templates, tools, practical education or assessments, also load `../channel-content-writer/references/formats/audience-value-resource.md`. Compare audience jobs and distribution routes before defaulting to posts or software. Keep reusable guidance in references and company-specific decisions in the selected private context/program.
 5. Clarify only the missing high-impact details with `references/program-interview.md`.
 6. For new programs, ask the required storage question before writing files: should this be `local/private`, or `public/tracked` as part of the open-source repo? Do not infer the answer from defaults.
 7. Decide storage from the user's answer:

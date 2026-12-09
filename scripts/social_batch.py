@@ -10,6 +10,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 
@@ -28,6 +29,22 @@ def digest(batch: dict) -> str:
     return hashlib.sha256(json.dumps(batch, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
 
 
+def tiktok_data(post: dict) -> dict:
+    data = copy.deepcopy(post.get('tiktokData') or {})
+    title = data.get('title', '')
+    if not isinstance(title, str) or not title.strip() or len(title) > 90:
+        raise ValueError('TikTok requires a title of one to ninety characters')
+    if data.get('privacyOption') not in ('PUBLIC_TO_EVERYONE', 'MUTUAL_FOLLOW_FRIENDS', 'FOLLOWER_OF_CREATOR', 'SELF_ONLY'):
+        raise ValueError('TikTok requires an explicit privacy option')
+    cover = data.get('photoCoverIndex', 0)
+    if not isinstance(cover, int) or not 0 <= cover < len(post['slides']):
+        raise ValueError('TikTok photo cover must identify an existing slide')
+    for slide in post['slides']:
+        if Path(urlsplit(slide.get('url', '')).path).suffix.lower() == '.png':
+            raise ValueError('TikTok photos require JPEG or WebP; export compatible media before scheduling')
+    return data
+
+
 def validate(batch: dict) -> None:
     if batch.get('schemaVersion') != 1:
         raise ValueError('Unsupported batch schema')
@@ -39,14 +56,17 @@ def validate(batch: dict) -> None:
         if key in seen:
             raise ValueError('Duplicate post ID')
         seen.add(key)
-        if post['channel'] not in ('instagram', 'linkedin'):
+        if post['channel'] not in ('instagram', 'linkedin', 'tiktok'):
             raise ValueError('Unsupported channel')
-        expected_channels = ['instagram', 'facebook'] if post['channel'] == 'instagram' else ['linkedin']
-        if post.get('channels') != expected_channels:
-            raise ValueError('Instagram must also publish to Facebook; LinkedIn stays separate')
+        channels = post.get('channels', [])
+        allowed = ({'instagram', 'facebook'}, {'instagram', 'facebook', 'tiktok'}) if post['channel'] == 'instagram' else ({post['channel']},)
+        if len(channels) != len(set(channels)) or set(channels) not in allowed:
+            raise ValueError('Instagram must also publish to Facebook, optionally TikTok; LinkedIn stays separate')
+        if 'tiktok' in channels:
+            tiktok_data(post)
         if post['channel'] == 'linkedin' and len(post['slides']) > 1 and not post.get('documentTitle', '').strip():
             raise ValueError('LinkedIn carousel requires a document title')
-        limit = 2200 if post['channel'] == 'instagram' else 3000
+        limit = {'instagram': 2200, 'linkedin': 3000, 'tiktok': 4000}[post['channel']]
         if not post['caption'].strip() or len(post['caption']) > limit:
             raise ValueError('Invalid caption length')
         validate_audience_copy([post['caption']])
@@ -117,6 +137,8 @@ def metricool_payload(intent: dict) -> dict:
         carousel = len(post['slides']) > 1
         info['linkedinData'] = {'type': 'POST', 'publishImagesAsPDF': carousel, 'previewIncluded': False}
         if carousel: info['linkedinData']['documentTitle'] = post['documentTitle']
+    if 'tiktok' in post['channels']:
+        info['tiktokData'] = tiktok_data(post)
     return {'blogId': str(intent['brandId']), 'date': post['scheduledAt'], 'info': json.dumps(info, ensure_ascii=False)}
 
 

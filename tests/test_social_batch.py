@@ -66,6 +66,67 @@ class SocialBatchTests(unittest.TestCase):
         batch=self.batch();batch['posts'][0]['channels']=['instagram']
         with self.assertRaisesRegex(ValueError,'Facebook'):validate(batch)
 
+    def tiktok_batch(self):
+        batch = self.batch()
+        post = batch['posts'][0]
+        post['channels'] = ['instagram', 'facebook', 'tiktok']
+        post['tiktokData'] = dict(title='A useful lesson', privacyOption='PUBLIC_TO_EVERYONE', autoAddMusic=True, photoCoverIndex=0)
+        post['slides'][0]['url'] = 'https://example.com/image.webp'
+        return batch
+
+    def test_tiktok_crosspost_retains_order_alt_and_settings(self):
+        batch = self.tiktok_batch()
+        post = batch['posts'][0]
+        post['channels'] = ['tiktok', 'facebook', 'instagram']
+        post['slides'].append(dict(headline='Next', alt='Second image', url='https://example.com/second.webp'))
+        validate(batch)
+        info = json.loads(metricool_payload({'brandId':'fictional-brand', 'post':post})['info'])
+        self.assertEqual({p['network'] for p in info['providers']}, {'instagram','facebook','tiktok'})
+        self.assertEqual(info['media'], [s['url'] for s in post['slides']])
+        self.assertEqual(info['mediaAltText'], ['Useful text', 'Second image'])
+        self.assertEqual(info['tiktokData'], post['tiktokData'])
+
+    def test_tiktok_only_copy_cannot_republish_to_other_networks(self):
+        batch = self.tiktok_batch()
+        post = batch['posts'][0]
+        post.update(channel='tiktok', channels=['tiktok'])
+        validate(batch)
+        approval = dict(batchHash=digest(batch), decision='approved', reviewerId='reviewer')
+        intent = scheduling_intents(batch, approval, {}, datetime.now(timezone.utc), 'reviewer')[0]
+        info = json.loads(metricool_payload(intent)['info'])
+        self.assertEqual(info['providers'], [{'network':'tiktok'}])
+        self.assertNotIn('instagramData', info)
+        self.assertNotIn('facebookData', info)
+        self.assertNotIn('linkedinData', info)
+        self.assertEqual(info['text'], post['caption'])
+        self.assertEqual(info['mediaAltText'], ['Useful text'])
+        post['channels'].append('instagram')
+        with self.assertRaises(ValueError):validate(batch)
+
+    def test_tiktok_rejects_unusable_media_or_missing_title(self):
+        batch = self.tiktok_batch()
+        batch['posts'][0]['slides'][0]['url'] = 'https://example.com/image.PNG?download=1'
+        with self.assertRaisesRegex(ValueError, 'JPEG or WebP'):validate(batch)
+        batch = self.tiktok_batch()
+        batch['posts'][0]['tiktokData']['title'] = ''
+        with self.assertRaisesRegex(ValueError, 'title'):validate(batch)
+        batch = self.tiktok_batch()
+        batch['posts'][0]['channels'].append('tiktok')
+        with self.assertRaisesRegex(ValueError, 'Facebook'):validate(batch)
+
+    def test_adding_tiktok_preserves_existing_network_tags_and_manual_fields(self):
+        post = self.tiktok_batch()['posts'][0]
+        current = dict(id=1, uuid='same-uuid', text=post['caption'], publicationDate={'dateTime':'2099-01-01T18:00:00','timezone':'Europe/Amsterdam'}, providers=[{'network':'instagram','status':'PENDING'},{'network':'facebook','status':'PENDING'}], instagramData={'carouselTags':{'0':[{'username':'fictional','x':.5,'y':.5}]}}, firstCommentText='Keep this', brandTags=[{'id':4}])
+        result = metricool_update_payload('fictional-brand',current,post)
+        info = json.loads(result['info'])
+        self.assertEqual(result['uuid'], current['uuid'])
+        for key in ['text','publicationDate','brandTags','firstCommentText']:
+            self.assertEqual(info[key], current[key])
+        self.assertEqual(info['instagramData']['carouselTags'],current['instagramData']['carouselTags'])
+        self.assertEqual(info['providers'][:2],current['providers'])
+        self.assertEqual(info['providers'][2],{'network':'tiktok'})
+        self.assertEqual(info['tiktokData'],post['tiktokData'])
+
     def test_update_preserves_manual_fields_and_selected_tags(self):
         post=self.batch()['posts'][0]
         current={'id':1,'uuid':'fictional-uuid','text':'old','providers':[{'network':'instagram','status':'PENDING'}],'twitterData':{'type':'POST'},'instagramData':{'carouselTags':{'0':[{'username':'fictional','x':.5,'y':.5}]},'showReelOnFeed':False},'firstCommentText':'Keep this','location':{'name':'Fictional location'}}

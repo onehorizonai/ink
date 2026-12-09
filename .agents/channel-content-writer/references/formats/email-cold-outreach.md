@@ -4,6 +4,8 @@ Use this format for B2B cold outreach: sales, partnerships, customer development
 
 Cold outreach is reusable channel/format guidance, not a Content Program by itself.
 
+Before choosing recipients or information to share, load [outreach-screening.md](../outreach-screening.md). For journalist pitches use the earned-media route; for getting featured in an existing newsletter use `newsletter-feature.md` under the appropriate editorial, partner or paid channel.
+
 ## Source Guidance
 
 - Gong cold-email CTA study: https://www.gong.io/blog/this-surprising-cold-email-cta-will-help-you-book-a-lot-more-meetings/

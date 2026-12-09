@@ -269,6 +269,14 @@ Before creating a new Content Program, Ink must ask whether the pack should be `
 
 Use `.agents/content-program-builder/references/channel-taxonomy.md` for canonical channel slugs. Every canonical slug must resolve through `.agents/channel-content-writer/references/channel-format-registry.csv` to either a dedicated adapter, shared channel/format guidance, or a documented manual handoff boundary.
 
+## Plan useful resources and practical sessions
+
+Ink can plan value beyond posts: question cards, cheat sheets, canvases, editable templates, worked examples, small utilities, research resources, bounded assessments and practical sessions. Start with a concrete audience task, inspect strong existing alternatives, then choose a useful artifact and a credible distribution route. Personal accounts, customers, partners, integration providers and guest sessions can matter as much as brand pages, press and newsletters.
+
+Use the shared [audience-value resource format](.agents/channel-content-writer/references/formats/audience-value-resource.md) for reusable selection and review rules. Company-specific plans stay in the selected profile's context/program. Physical cards and posted invitations use the [direct-mail guide](.agents/channel-content-writer/references/channels/direct-mail.md); delivery and purchases remain manual unless separately authorized. Search visibility, AI citations and assessment results must not be invented or guaranteed.
+
+Example: `Research useful resources for our audience. Compare a checklist, template, worked exercise, small tool and guest session. Recommend the smallest useful trial, explain who would share it, and update our existing context without duplicating tool tickets.`
+
 ## Write a LinkedIn post
 
 Use `linkedin-social-writer` when you are ready to draft.

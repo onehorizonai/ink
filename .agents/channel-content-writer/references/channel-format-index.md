@@ -74,10 +74,11 @@ Paid and partner:
 
 Direct and product:
 
-- `sms`, `whatsapp`, `push-notification`, `in-app-message`, `app-store-listing`, `marketplace-listing`
+- `direct-mail`, `sms`, `whatsapp`, `push-notification`, `in-app-message`, `app-store-listing`, `marketplace-listing`
 - family guide: `channels/direct-product.md`
 - common formats: `sms-whatsapp.md`, `push-notification.md`, `in-app-message.md`, `app-store-marketplace-listing.md`
 - channel override: `app-store-marketplace.md`
+- physical post uses `channels/direct-mail.md` and the relevant printed-resource/one-pager format; electronic permission rules do not substitute for postal rules.
 
 Events and sales:
 
@@ -92,13 +93,23 @@ Contributor publications:
 - `e27` -> `channels/editorial.md`, `channels/e27.md`, and `formats/thought-leadership-article.md`
 - Load the selected author's publication brief as directed by the destination guide. Personal positioning and live context stay outside tracked references.
 
+Earned media:
+
+- `earned-media` -> `channels/editorial.md`, `channels/earned-media.md`, and `formats/press-package.md`.
+- Journalist pitches, expert commentary, interview offers, press releases, and media invitations use this route. Press delivery by email is not cold sales outreach. Partners and paid placements must remain separately identified.
+
 ## Intent Aliases
 
 Use these mappings when the user describes a format instead of naming a slug:
 
+- Cheat sheet, checklist, canvas, practical template, free utility, educational assessment, research resource or give-away value -> load `formats/audience-value-resource.md`, then choose the actual destination. Website briefs and LinkedIn/blog adaptations keep their dedicated workflows. A resource is not a new channel.
+- Physical Christmas card, printed relationship letter, posted invitation or postal resource -> `direct-mail` plus `channels/direct-mail.md`; do not route through email deliverability rules. Use the resource format for a useful insert or the one-pager format only where its sections fit.
+
+- Press release, journalist pitch, media relations, press invitation, expert quote, or editorial interview offer -> `earned-media` plus `formats/press-package.md`. Verify the specific outlet's current route before drafting. An owned news post still uses the blog adapter when requested.
 - e27 contributor article, e27 thought leadership, e27 guest post, or blog for e27 -> `e27`. Destination takes precedence over the word “blog”; do not use the owned-blog publishing workflow.
 - Cold email, cold outreach, outbound sales email, or partner outreach -> `email-sequence` plus `formats/email-cold-outreach.md`.
-- Newsletter, digest, or editorial send -> `newsletter` plus `formats/newsletter-issue.md`.
+- An issue of the user's own newsletter or digest -> `newsletter` plus `formats/newsletter-issue.md`.
+- Getting featured in someone else's newsletter or digest -> `earned-media` for editorial selection, `partner-marketing` for an agreed partner item, or `sponsorship` for a paid placement; load `formats/newsletter-feature.md`. Email delivery alone does not make this an owned-newsletter task.
 - Onboarding, activation, retention, winback, or product-triggered email -> `lifecycle-email` plus `formats/lifecycle-email.md`.
 - Reel, TikTok, Shorts, vertical video, or hook video -> the matching video slug plus `formats/short-video.md`; for Reels also load `formats/instagram-reels.md`.
 - Social DM automation, comment-to-DM, DM keyword, Story reply automation, follower welcome DM, Manychat setup, TikTok Business Messaging, or automated link delivery -> `instagram`, `instagram-reels`, `tiktok`, or `tiktok-video` plus `formats/social-dm-automation.md`.

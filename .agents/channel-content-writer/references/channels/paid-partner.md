@@ -18,6 +18,8 @@ Use this family guide for paid ads, partner marketing, affiliates, influencers, 
 
 ## Audience And Context Rules
 
+- Before selecting a partner, creator, publisher or sponsor, load [outreach-screening.md](../outreach-screening.md). Record relevant ownership, investments and competitor ties separately from audience fit. For placements in existing newsletters, load [newsletter-feature.md](../formats/newsletter-feature.md).
+
 - Define funnel stage: awareness, consideration, conversion, retargeting, expansion, winback, launch, recruitment, or partner education.
 - Name the audience's current belief and the belief the asset must change.
 - Clarify offer, proof, landing page, targeting assumptions, placement, and budget sensitivity when known.
