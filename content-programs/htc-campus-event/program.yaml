@@ -1,0 +1,67 @@
+id: htc-campus-event
+name: HTC Campus Event
+status: starter
+visibility: tracked
+summary: Extension of the Event Marketing Operating System for events hosted at High Tech Campus Eindhoven, covering the HTC event-calendar submission, a Dutch briefing email to HTC Marcom, a share-ready blurb for HTC channels, and the host's own social posts.
+extends: event-marketing-operating-system
+goals:
+  - listed on the High Tech Campus event calendar
+  - amplification through HTC Marcom channels
+  - registrations from the campus community
+  - local ecosystem visibility
+channels:
+  - meetup
+  - workshop
+  - roundtable
+  - field-event
+  - hackathon
+  - website
+  - email-sequence
+  - linkedin
+cadence:
+  type: recurring
+  recommendation: per_hosted_campus_event
+  batch_size: 1
+audiences:
+  - High Tech Campus companies and employees
+  - Eindhoven / Brainport tech community
+  - founders, engineers, and product teams
+formats:
+  - id: htc-calendar-submission
+    output: htc-create-event-form-sheet
+    route: htc-calendar-form
+  - id: htc-marcom-email
+    output: dutch-email-to-htc-marcom
+    route: htc-marcom-email
+  - id: htc-share-blurb
+    output: htc-marcom-share-kit
+    route: generic-channel-draft
+  - id: host-social-posts
+    output: linkedin-announcement-reminder-recap
+    route: linkedin-draft
+routes:
+  - id: generic-channel-draft
+    uses: channel-content-writer
+    when: draft the event summary, details, share blurb, and listing copy
+  - id: linkedin-draft
+    uses: linkedin-social-writer
+    when: draft the host company and founder LinkedIn announcement, reminder, and recap posts
+  - id: htc-calendar-form
+    uses: manual-external-tool
+    when: submit the prepared field sheet at https://www.hightechcampus.com/create-event/ (manual, or in a browser only after explicit user approval to submit)
+  - id: htc-marcom-email
+    uses: manual-external-tool
+    when: send the Dutch email to the HTC event contact with marcom in CC (manual, or via a connected mail tool only after explicit user approval to send)
+  - id: review
+    uses: review-only
+    when: check Dutch language quality, dates/times, register URL, image rules, consent, and claims before submission or sending
+kpis:
+  - htc_calendar_published
+  - htc_marcom_shared
+  - registrations
+  - registrations_from_htc_utm
+  - attendance_rate
+one_horizon:
+  parent: Ink - Programs
+  program_title: "[Ink Program] HTC Campus Event"
+  run_title: "[Ink Program Run] HTC Campus Event - <event>"
