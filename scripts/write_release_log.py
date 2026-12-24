@@ -15,6 +15,11 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .check_blog_images import check_releases
+else:
+    from check_blog_images import check_releases
+
 ROOT = Path(__file__).resolve().parents[1]
 AMSTERDAM = ZoneInfo('Europe/Amsterdam')
 
@@ -62,8 +67,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile', required=True)
     parser.add_argument('--records', type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--image-review', type=Path, action='append', default=[],
+                      help='Private image inventory for one new article. Repeat for batches.')
+    mode.add_argument('--check', action='store_true',
+                      help='Validate records only. Use check_blog_images.py to check an inventory offline.')
     parser.add_argument('--key', default='publication/releases.json')
-    parser.add_argument('--check', action='store_true')
     parser.add_argument('--allow-backfill', action='store_true', help='Permit new historical-date records only when the user explicitly requested them')
     args = parser.parse_args()
     if args.check:
@@ -92,7 +101,12 @@ def publish(args):
         print('Release records valid'); return
     spec = importlib.util.spec_from_file_location('ink_storage_signing', ROOT/'.agents/blog-image-uploader/mcp/blog-image-s3/server.py')
     module = importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module);module.REPO_ROOT=ROOT
-    config=module.load_config({'profile':args.profile,'profile_config':str(ROOT/'.local/context/ink-profiles.local.json')})
+    selected = module.resolve_ink_profile({
+        'profile': args.profile, 'profile_config': str(ROOT / '.local/context/ink-profiles.local.json')
+    })
+    if selected is None:
+        raise ValueError('A configured Ink profile is required for publication')
+    config = module.load_profile_config(selected)
     client=module.S3Client(config)
     url,host,uri=client._build_request_target(args.key)
     headers=client._signed_headers('GET',host,uri,'','',{})
@@ -103,6 +117,7 @@ def publish(args):
     except urllib.error.HTTPError as error:
         if error.code!=404: raise
     validate_history(records, previous, args.allow_backfill)
+    check_releases(selected[1], [r for r in records if r not in previous], args.image_review)
     body=(json.dumps(records,ensure_ascii=False,indent=2)+'\n').encode()
     extra={'content-type':'application/json','cache-control':'public, max-age=0, must-revalidate'}
     headers=client._signed_headers('PUT',host,uri,'',hashlib.sha256(body).hexdigest(),extra)

@@ -128,6 +128,7 @@ If a required One Horizon tool call is missing or fails, follow `../../one-horiz
 - Do not use long descriptive prompts such as `a lean technology team overseeing a dense stack of dashboards, agents, and workflows, not a crowded open office`.
 - Assume the repo-local MCP tools are already available and working. Do not run verification as a preflight step. Only troubleshoot MCP after a concrete tool failure.
 - Use `../../blog-image-finder/references/setup.md` for the tool contract.
+- Apply the [visual check](../../blog-image-finder/SKILL.md#visual-check) to every cover and inline image, including reused assets and original illustrations. Recheck the exact final crops before staging or uploading. A mismatch or missing inspection is a Must Fix. For profiles with `blogImagePolicy`, run the [image inventory check](../../../README.md#blog-image-review) before staging.
 - Do not use `search_unsplash`, generic web search, or raw image URLs as the final blog-asset path when `blog-image-finder` is available.
 - Use `search_unsplash` from `../../linkedin-social-writer/references/mcp-tools.md` only as fallback inspiration or when the dedicated image finder tools are unavailable.
 - Use `upload_image` from `../../blog-image-uploader/references/setup.md` only when the user wants the assets uploaded to the selected profile's blog image bucket, with arguments shaped like `{"profile":"<selected profile id>", "local_path":"...", "object_key":"images/posts/..."}`

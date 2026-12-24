@@ -20,9 +20,17 @@ Use this skill to source blog images through the local MCP server at `mcp/image-
 7. Start broad, then narrow only if the first results miss the brief.
 8. Good queries: `empty office`, `quiet workspace`, `single desk`, `small team meeting`, `warehouse shelf`.
 9. Bad query: `a lean technology team overseeing a dense stack of dashboards, agents, and workflows, not a crowded open office`.
-10. Pick one image that fits the article and call `download_image` with its `image_id` and the same `profile`.
+10. Call `download_image` with the candidate's `image_id` and the same `profile`. Apply the visual check below before accepting it.
 11. Keep the returned provider, source URL, photographer credit, and attribution text with the asset record.
 12. Hand the downloaded file to `../blog-image-uploader/SKILL.md` when the user wants the asset uploaded to the selected profile's blog image bucket.
+
+## Visual check
+
+Identify the article's language, market and subject. Open the downloaded image at full size and zoom in on documents, receipts, screens and signs. Repeat on the final crop. A title, search result, alt text, rights check or empty OCR result cannot establish a match.
+
+- Reject prominent text, scripts, currencies, tax forms, signage or other location cues that conflict with the article. Judge visible details, never a person's appearance or a photographer's name.
+- If a document is central and its language or purpose is unclear, discard the candidate. A piece of paper alone does not establish that it is a receipt. Search again for a local example or a neutral scene such as a restaurant table with no visible paperwork.
+- Record what you saw and why it fits in the private image inventory. If no suitable candidate is available, mark the image unresolved and stop before publication.
 
 ## Rules
 

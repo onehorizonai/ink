@@ -369,12 +369,11 @@ def resolve_ink_profile(arguments: dict[str, Any]) -> tuple[str, dict[str, Any]]
 
 
 def resolve_profile_file(
-    arguments: dict[str, Any],
+    selected: tuple[str, dict[str, Any]] | None,
     field_name: str,
     legacy_path: Path,
     config_label: str,
 ) -> tuple[Path, str | None]:
-    selected = resolve_ink_profile(arguments)
     if selected is None:
         return legacy_path, None
 
@@ -390,8 +389,12 @@ def resolve_profile_file(
 
 
 def load_config(arguments: dict[str, Any]) -> UploaderConfig:
+    return load_profile_config(resolve_ink_profile(arguments))
+
+
+def load_profile_config(selected: tuple[str, dict[str, Any]] | None) -> UploaderConfig:
     config_path, profile_id = resolve_profile_file(
-        arguments,
+        selected,
         "imageUploadConfig",
         CONFIG_PATH,
         "image upload",
