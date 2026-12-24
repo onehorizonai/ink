@@ -14,7 +14,7 @@ Use this skill to publish a local blog image into the selected Ink profile's con
 1. Read `references/setup.md`.
 2. Resolve the active Ink profile. If multiple profiles exist and none is named, ask which profile to use before upload work.
 3. Assume the repo-local MCP registration is already loaded and call `upload_image` directly when publication is needed. Pass `profile` when it is known. Do not run MCP verification as a preflight step.
-4. Use this skill only after the final local file is ready for publication.
+4. For blog posts, require the [visual check](../blog-image-finder/SKILL.md#visual-check) on the final local file before uploading. Resolve mismatches through the finder first.
 5. Call `upload_image` with the local file path and, when needed, an explicit `object_key` or `prefix`.
    - Blog posts: `images/posts/...` via the selected Ink profile's `imageUploadConfig`.
    - Docs screenshots: `images/screenshots/...` via the `docs-screenshots` profile (see documentation-page program).

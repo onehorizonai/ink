@@ -863,6 +863,23 @@ Always reconcile provider UUID/ID and read back every amended post; do not turn
 an uncertain update into a new post. Brand header-box contracts reject carousel
 position drift independently of normal font-size and overflow checks.
 
+### Blog image review
+
+Inspect every [final crop](.agents/blog-image-finder/SKILL.md#visual-check) against the article's subject, language and market. Keep the observations private. For blogs using Latin script and euros, set `"blogImagePolicy": "latin-euro"` in the selected local profile to enforce this review in the release writer. The check uses Swift and macOS Vision locally. It blocks images with two or more detected non-Latin letters or a non-euro currency symbol. OCR can miss text and cannot distinguish all languages or document types.
+
+Keep `image-inventory.json` beside `reviewed.mdx` and the `assets/` directory, or set `article` and `imagesDir` in the inventory to the actual paths relative to that file. Include one entry per distinct cover and inline file. Preserve existing source and rights fields.
+
+```json
+{
+  "assets": [
+    {"file": "lunch.webp", "sha256": "<final file hash>", "localeFit": "neutral", "localeEvidence": "Restaurant table with plates and glasses. No visible writing."},
+    {"file": "receipt.webp", "sha256": "<final file hash>", "localeFit": "local", "localeEvidence": "Dutch receipt showing lunch items, btw and euro amounts."}
+  ]
+}
+```
+
+Run `python3 scripts/check_blog_images.py path/to/image-inventory.json` before staging. Confirm the deployed assets match those hashes. Pass `--image-review path/to/image-inventory.json` to `scripts/write_release_log.py` once per new record. The writer rechecks each local file and matches the reviewed MDX hashes to new records before writing. Existing history needs no new inventory. The writer's standalone `--check` validates record structure only.
+
 ### Explicit historical blog dates
 
 The release-log writer accepts an explicit `backfill: true` record for a historical
