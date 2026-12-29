@@ -182,20 +182,15 @@ def check_script_profile_support() -> None:
         require(text, "resolve_ink_profile", relative_path)
 
 
-def check_blog_unique_date_guidance() -> None:
-    required = {
-        "AGENTS.md": "Published blog dates must be unique",
-        ".agents/blog-post-writer/SKILL.md": "Published blog posts must have a unique `metadata.date`",
-        ".agents/blog-post-writer/references/workflow.md": "Reserve the published date",
-        ".agents/blog-post-writer/references/corpus-spec.md": "Published blog dates must be unique",
-        ".agents/content-publishing-runner/SKILL.md": "published blog date must be unique",
-    }
-    for relative_path, needle in required.items():
-        require(read(relative_path), needle, relative_path)
+def check_blog_naming_guidance() -> None:
+    path = ".agents/blog-post-writer/references/corpus-spec.md"
+    spec = read(path)
+    for rule in ("Multiple articles may share a publication date", "unique slug", "filename date to `metadata.date`"):
+        require(spec, rule, path)
 
-    corpus_spec = read(".agents/blog-post-writer/references/corpus-spec.md")
-    if "If the same date and slug need more than one file, append" in corpus_spec:
-        raise AssertionError("corpus spec still allows duplicate published blog dates")
+    for guide in ("AGENTS.md", ".agents/blog-post-writer/SKILL.md",
+                  ".agents/blog-post-writer/references/workflow.md", ".agents/content-publishing-runner/SKILL.md"):
+        require(read(guide), "corpus-spec.md#file-naming", guide)
 
 
 def main() -> None:
@@ -204,7 +199,7 @@ def main() -> None:
     check_guidance_files()
     check_no_sensitive_profile_examples()
     check_script_profile_support()
-    check_blog_unique_date_guidance()
+    check_blog_naming_guidance()
     print("Ink profile guidance checks passed")
 
 

@@ -86,7 +86,7 @@ Before presenting anything as final, complete and report a visible review ledger
 - Treat visuals, code samples, screenshots, charts, and citations as part of the brief. Make the text and the asset work together.
 - Ask only the smallest set of high-leverage questions. The blog-type confirmation is mandatory; beyond that, if the brief, corpus, and One Horizon context are sufficient, do not ask.
 - Keep unpublished drafts separate from the selected profile's published corpus at all times.
-- Published blog posts must have a unique `metadata.date` within the selected profile's `publish_output_dir`. Before saving or returning publish-ready MDX, scan existing published posts, pick an unused date, and keep the filename date and `metadata.date` identical. Do not solve published-date collisions with `-2`, `-3`, or same-day duplicate dates.
+- Follow the [published post naming rules](references/corpus-spec.md#file-naming) when preparing MDX.
 
 ## Workflow
 
