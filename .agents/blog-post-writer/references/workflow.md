@@ -164,16 +164,9 @@ If a required One Horizon tool call is missing or fails, follow `../../one-horiz
 - Keep the tone closer to sharp tech-magazine analysis than to generic SaaS content. Vary the rhythm and keep some edge without copying any one publication.
 - Finish the full article here.
 
-## 12a. Reserve the published date
+## 12a. Choose the published filename
 
-When the article will be written to `publish_output_dir`, scan the selected profile's `publish_output_dir` for existing published blog files and metadata dates before choosing the final date.
-
-- Published blog dates must be unique per selected Ink profile.
-- Use the requested or current date only when no existing published post already uses it.
-- If the proposed date is already used, choose the nearest unused date that fits the intended publishing order, then update both `metadata.date` and the filename date.
-- The final published filename must be `YYYY-MM-DD-short-slug.mdx`, and `YYYY-MM-DD` must exactly match `metadata.date`.
-- Do not append `-2`, `-3`, or similar suffixes to published blog filenames to work around a date collision.
-- If the user explicitly requires an already-used date, ask whether to move the existing post, choose another date, or stop; do not silently create duplicate published dates.
+Use the [file naming rules](corpus-spec.md#file-naming) to set the article slug, filename and `metadata.date`.
 
 ## 13. Run staged review passes
 
@@ -237,7 +230,7 @@ When writing a finished article directly to `publish_output_dir`, read the selec
 
 If either value is set and not `[unset]`, run it from the publishing repo root after the article write. Use the generate command first, then the build/check command. These commands are profile-specific hooks for static registries, generated content indexes, public LLM index files, route manifests, or package checks that must stay in sync with published MDX.
 
-Before writing the file, verify again that the selected `metadata.date` is unused in `publish_output_dir` and that no existing filename starts with the same date. If a collision appeared since step 12a, resolve it before writing.
+Before writing a new article, recheck its slug in `publish_output_dir` to avoid overwriting another post.
 
 If a post-publish command fails, report the article as not fully published and include the failing command and output summary. Do not call the publish complete until the selected profile's configured post-publish commands pass.
 

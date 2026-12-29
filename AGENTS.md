@@ -37,7 +37,7 @@ Start with [README.md](README.md).
 - Do not create or read live runtime context from tracked repo files.
 - If a repo skill is missing from the current Codex session, run `./scripts/sync_repo_skills.sh` from the repo root, then start a new Codex thread or restart Codex. Current sessions do not reliably reload the skill list after syncing.
 - Keep unpublished drafts under the selected Ink profile's local content roots. Legacy paths are `content/linkedin/drafts/`, `content/reddit/drafts/`, and `content/blog/drafts/` only when no profile config exists. Generic channel drafts belong under the selected profile's `contentRoots.channels` or `.local/content/<profile-id>/channels/`.
-- For blog files, do not use the `NN--blog--` filename prefix; use date + slug only for published files. Published blog dates must be unique inside the selected profile's `publish_output_dir`; scan existing posts first, then choose an unused date and make the filename date match `metadata.date`.
+- Follow the [blog file naming rules](.agents/blog-post-writer/references/corpus-spec.md#file-naming) for published posts.
 - Do not duplicate workflow or context rules across files unless there is a clear need.
 - Stay inside the website page-brief suite when the user asks for a strategic brief. Do not jump straight to final page copy.
 - Website page briefs must be concise locked specs with exact page changes, exact H1/title/meta/CTA labels, and required links. Do not return a loose research summary or append a final checklist.

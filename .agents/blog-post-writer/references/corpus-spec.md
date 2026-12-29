@@ -35,9 +35,9 @@ Example:
 
 Do not add `NN--blog--` to published blog filenames.
 
-Published blog dates must be unique inside the selected Ink profile's `publish_output_dir`. Before writing a published file, scan existing `.mdx` files for filename dates and `metadata.date` values, choose an unused date, and make the filename date match `metadata.date`.
+Multiple articles may share a publication date. Use the requested date or today and match the filename date to `metadata.date`.
 
-Do not append `-2`, `-3`, etc. to work around published blog date collisions. Pick a different unused date instead, unless the user explicitly asks to move an existing post date.
+Each new article needs a unique slug in the selected profile's `publish_output_dir`. Check for that slug across all dates before writing. If it is taken, choose a distinct, descriptive slug. Leave existing posts and their dates unchanged.
 
 ## File Shape
 
